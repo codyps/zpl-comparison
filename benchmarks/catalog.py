@@ -23,7 +23,7 @@ def package_versions():
     versions.update(
         {name: node["node_modules/" + name]["version"] for name in ["jszpl", "zplr"]}
     )
-    for adapter, package in [("zpl-renderer-js", "zpl-renderer-js"), ("zebrash-ts", "@zebrash/node"), ("zplkit-ts", "@zplkit/render")]:
+    for adapter, package in [("zpl-renderer-js", "zpl-renderer-js"), ("zebrash-ts", "@zebrash/node"), ("zplkit-ts", "@zplkit/render"), ("zpl-canvas", "zpl-canvas")]:
         lock = json.loads((ROOT / "adapters" / adapter / "package-lock.json").read_text())
         versions[adapter] = lock["packages"]["node_modules/" + package]["version"]
     sources = json.loads((ROOT / "sources.lock.json").read_text())
@@ -75,6 +75,7 @@ def library_identities(locks, versions):
         "jszpl": (v["jszpl"], npm("jszpl", v["jszpl"])),
         "zpl-renderer-js": (v["zpl-renderer-js"], npm("zpl-renderer-js", v["zpl-renderer-js"])),
         "zebrash-ts": (v["zebrash-ts"], npm("@zebrash/node", v["zebrash-ts"])),
+        "zpl-canvas": (v["zpl-canvas"], npm("zpl-canvas", v["zpl-canvas"])),
         "zplkit-ts": (v["zplkit-ts"], npm("@zplkit/render", v["zplkit-ts"])),
         "zplkit": (v["zplkit"], tree("zplkit")),
         "python": (short("python-zpl"), tree("python-zpl")),

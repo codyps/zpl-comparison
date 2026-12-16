@@ -42,6 +42,13 @@ font bundle uploaded to printer RAM.
 Build `//:reports_fonts` for the separate report tree; the original `//:reports`
 continues to use the existing defaults.
 
+## ZPL Canvas
+
+The [zpl-canvas](https://github.com/viniciusftasso/zpl-canvas) adapter uses
+`parseZpl` and `renderZplToPngBuffer` with the Node backend `@napi-rs/canvas`.
+It decodes strict UTF-8 and requests the fixture canvas at 8 or 12 dots/mm.
+Rendering requires exactly one label. The backend uses host fonts.
+
 ## Neodynamic C# / .NET
 
 `neodynamic` uses [Neodynamic.SDK.ZPLPrinter 8.0.26.909](https://www.nuget.org/packages/Neodynamic.SDK.ZPLPrinter/8.0.26.909)
@@ -191,7 +198,7 @@ at an existing disk directory with `--action_env=ZPL_BUILD_TMPDIR=/absolute/path
 ## Pins
 
 The 2026-10-02 renderer search adds `zebrash` (Go 1.38.0),
-`zpl-renderer-js` (4.0.0, wrapping the same Zebrash release in WASM), and
+`zpl-renderer-js` (5.0.0, wrapping the same Zebrash release in WASM), and
 `zebrash-ts` (`@zebrash/node` 1.0.4). All three join the ZD621 argument,
 conformance, external-label and layout suites, the ZQ610 candidate matrix,
 invalid-input probes and CI performance collection. The public-document and
@@ -208,7 +215,7 @@ the paired ZD621 responses are recorded in `references/paired-labelary`.
 submits missing public fixtures to Labelary. No printer recapture is needed.
 Additional PHP, Android, SVG and service projects are documented in the
 [maintained survey](templates/capabilities.md), with unmeasured status explicit.
-The survey also includes Swift ZPLKit 1.1.0: its generator is portable, while
+The survey also includes Swift ZPLKit 1.2.2: its generator is portable, while
 its incoming-ZPL PNG renderer requires Apple frameworks. GitHub Actions builds
 its PNG adapter separately on macOS and imports the observations into the default-font
 comparison site. The survey records its pinned source and preview limitations.
@@ -242,7 +249,7 @@ All renderer inputs are the same checked-in, single-label, ASCII ZPL bytes, nomi
 | `png` | New document/parser state, render, PNG encode to in-memory bytes, release output | No input-file read or output-file write inside timing; native encoding, font and antialiasing defaults differ. |
 | `generate` | New builder, format and add 1 or 48 `Item NN` text fields, serialize ZPL | No parsing/rendering/network; equivalent text-count and coordinate workload, not identical ZPL or font layout. |
 
-Source API references: [codyps/zpl](https://github.com/codyps/zpl/blob/280fc0cf4d0a49c916463d936e4307a2a226928e/zpl/src/lib.rs), [toolchain](https://docs.rs/zpl_toolchain_core/0.4.1/zpl_toolchain_core/), [labelize](https://docs.rs/labelize/1.7.0/labelize/), [forge](https://docs.rs/zpl-forge/0.3.2/zpl_forge/), [builder](https://docs.rs/zpl-builder/0.1.0/zpl_builder/), [Rust FFI](https://docs.rs/crate/zpl-rs/0.1.8), [Go](https://github.com/StirlingMarketingGroup/go-zpl), [BinaryKits](https://github.com/BinaryKits/BinaryKits.Zpl), [Python](https://github.com/cod3monk/zpl), [JSZPL](https://github.com/DanieLeeuwner/JSZPL), [ZPLr](https://github.com/le2ni/zplr). Versioned source commits are in the source lock; external library implementation is not copied into this project.
+Source API references: [codyps/zpl](https://github.com/codyps/zpl/blob/65ba626db180bfb5b9002275718c681a0278d55b/zpl/src/lib.rs), [toolchain](https://docs.rs/zpl_toolchain_core/0.4.1/zpl_toolchain_core/), [labelize](https://docs.rs/labelize/1.14.0/labelize/), [forge](https://docs.rs/zpl-forge/0.3.2/zpl_forge/), [builder](https://docs.rs/zpl-builder/0.1.0/zpl_builder/), [Rust FFI](https://docs.rs/crate/zpl-rs/0.2.0), [Go](https://github.com/StirlingMarketingGroup/go-zpl), [BinaryKits](https://github.com/BinaryKits/BinaryKits.Zpl), [Python](https://github.com/cod3monk/zpl), [JSZPL](https://github.com/DanieLeeuwner/JSZPL), [ZPLr](https://github.com/le2ni/zplr). Versioned source commits are in the source lock; external library implementation is not copied into this project.
 
 ## Timing and memory
 
@@ -604,7 +611,7 @@ require a new snapshot. Run the full accuracy regeneration afterward.
 ## Swift ZPLKit images on GitHub Actions
 
 The reusable `.github/workflows/zplkit.yml` job uses GitHub's `xcode-27` Apple
-Silicon runner and Xcode 27.0. It checks out ZPLKit 1.1.0 at the immutable revision
+Silicon runner and Xcode 27.0. It checks out ZPLKit 1.2.2 at the immutable revision
 in `sources.lock.json`, then builds `adapters/swift` with SwiftPM. The public
 `renderToPNG` API receives the exact fixture string; the adapter rejects invalid
 UTF-8 instead of replacing bytes and does not inject canvas commands or resize
@@ -640,8 +647,8 @@ bazel run //:comparison_site -- --input /path/to/writable-reports --output /new/
 
 ## TypeScript ludwig-f/zplkit
 
-`zplkit-ts` measures `@zplkit/core` 2.2.0 parsing and `@zplkit/render`
-0.2.1 PNG rendering. This is distinct from the Swift `zplkit` adapter.
+`zplkit-ts` measures `@zplkit/core` 2.3.0 parsing and `@zplkit/render`
+0.4.0 PNG rendering. This is distinct from the Swift `zplkit` adapter.
 Build with `bazelisk build //:library_zplkit-ts`, or install with
 `prepare.py --only zplkit-ts`. Source and package dependency revisions are pinned.
 

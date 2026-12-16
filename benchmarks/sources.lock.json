@@ -1,7 +1,7 @@
 {
   "go-zpl": {
     "url": "https://github.com/StirlingMarketingGroup/go-zpl",
-    "rev": "78b181940c76efa25571c48a2257a130e48a6191"
+    "rev": "9f6d44df67aac8bd060a52e77af0b60438e3c4f1"
   },
   "BinaryKits.Zpl": {
     "url": "https://github.com/BinaryKits/BinaryKits.Zpl",
@@ -13,7 +13,7 @@
   },
   "zplr": {
     "url": "https://github.com/le2ni/zplr",
-    "rev": "758ad0d8eed22a026eff4a83dbad83803a7ed871"
+    "rev": "8b8aaca1371e63bd14f1ea4ee08157a8351e6f8b"
   },
   "jszpl": {
     "url": "https://github.com/DanieLeeuwner/JSZPL",
@@ -25,16 +25,16 @@
   },
   "labelize": {
     "url": "https://github.com/GOODBOY008/labelize",
-    "rev": "0902d48129f16d2451584d709f02fd3afd87aee9"
+    "rev": "829f49c51840e20ed84577ba6020cf8ab49ec388"
   },
   "zpl-forge": {
     "url": "https://github.com/rafael-arreola/zpl-forge",
-    "rev": "1bed1721cf8dde70e4f304710b923b0efc7f600a"
+    "rev": "20b5507ab2791043ce4d243454fa393c1612fa9d"
   },
   "zpl": {
     "url": "https://github.com/codyps/zpl",
     "fetch_url": "https://github.com/codyps/zpl.git",
-    "rev": "9d002fdde8c7257a86d02d8e176c08e93d266e01",
+    "rev": "65ba626db180bfb5b9002275718c681a0278d55b",
     "version": "0.3.2"
   },
   "zebrash": {
@@ -44,22 +44,27 @@
   },
   "zpl-renderer-js": {
     "url": "https://github.com/Fabrizz/zpl-renderer-js",
-    "rev": "2901eb4249fa394eb070b2f964e848a48d6561eb",
-    "version": "4.0.0"
+    "rev": "1817edb8cbfca7849d185994dc261e159b25eca1",
+    "version": "5.0.0"
   },
   "zplkit": {
     "url": "https://github.com/jonathanspiva/zplkit",
-    "rev": "2cd981e34a2da63e1f89ad37d16377169f6c05b1",
-    "version": "1.1.0"
+    "rev": "98cca1aa677e9aff2253a4595723b19db40935ec",
+    "version": "1.2.2"
   },
   "zebrash-ts": {
     "url": "https://github.com/Fountain-Bio/zebrash-ts",
-    "rev": "a063491cb2e30d063ba84ea9f61a4b986de77a07",
+    "rev": "682537c065d5b19e4f6518c90f56ab3e2bee9924",
     "version": "1.0.4"
   },
   "zplkit-ts": {
     "url": "https://github.com/ludwig-f/zplkit",
-    "rev": "10eeff7123387c9406f97dde44e0e28141402f84",
-    "version": "0.2.1"
+    "rev": "89f555ad01c18e4c6806677335792713b0ce3b2a",
+    "version": "0.4.0"
+  },
+  "zpl-canvas": {
+    "url": "https://github.com/viniciusftasso/zpl-canvas",
+    "rev": "f825d8a54d5f65997bab63adcae16ef6ee5c0b91",
+    "version": "0.1.0"
   }
 }

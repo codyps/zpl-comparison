@@ -10,7 +10,10 @@ class SupportTest(unittest.TestCase):
         data = json.loads(Path("reports_actions/support/docs/benchmarks/command-support.json").read_text())
         self.assertEqual(data["sources"], json.loads(Path("benchmarks/sources.lock.json").read_text()))
         commands = data["commands"]
+        for cmd in ("^XA", "^XZ", "^SN", "^SF"):
+            self.assertEqual(commands["labelize"][cmd]["status"], "D")
         self.assertEqual(commands["go"]["^XZ"]["status"], "D")
+        self.assertEqual(commands["go"]["^BC"]["status"], "D")
         self.assertEqual(commands["go"]["^B3"]["status"], "I")
         self.assertEqual(commands["ffi"], commands["go"])
         self.assertEqual(commands["builder"]["^BC"]["status"], "E")

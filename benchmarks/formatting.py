@@ -16,6 +16,7 @@ NAMES = {
     "zebrash": "Zebrash (Go)",
     "zpl-renderer-js": "zpl-renderer-js (WASM)",
     "zebrash-ts": "zebrash-ts (TypeScript)",
+    "zpl-canvas": "ZPL Canvas",
     "zplkit-ts": "zplkit (TypeScript)",
     "builder": "zpl-builder (Rust)",
     "python": "Python ZPL",

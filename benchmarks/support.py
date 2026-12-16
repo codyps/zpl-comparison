@@ -50,10 +50,10 @@ def collect(vendor=None):
         if path.is_relative_to(ROOT / "_work/zpl"):
             repo = "zpl"
         if repo:
-            relative = path.relative_to(ROOT / "_work" / repo)
+            relative = path.relative_to(ROOT / "_work" / repo).as_posix()
             return f"{locks[repo]['url']}/blob/{locks[repo]['rev']}/{relative}#L{line}"
         if crate:
-            relative = path.relative_to(packages[crate])
+            relative = path.relative_to(packages[crate]).as_posix()
             version = next(
                 p["version"] for p in metadata["packages"] if p["name"] == crate
             )
@@ -136,33 +136,31 @@ def collect(vendor=None):
                     "name": item.get("name", code),
                     "description": item.get("docs", ""),
                 }
-    label = packages["labelize"] / "src/parsers/zpl_parser.rs"
+    label = packages["labelize"] / "src/parsers/zpl/parser.rs"
     for i, line in enumerate(label.read_text().splitlines(), 1):
         for cmd in re.findall(r'starts_with\("([\^~][A-Z0-9@]+)"', line):
             add("labelize", cmd, "D", label, i, crate="labelize")
-    for cmd in ["^XA", "^XZ"]:
-        add("labelize", cmd, "D", label, 59, crate="labelize")
-    for cmd in ["^SN", "^SF"]:
-        add("labelize", cmd, "I", label, 413, crate="labelize")
     forge = packages["zpl-forge"] / "src/ast/parser/standard.rs"
     for i, line in enumerate(forge.read_text().splitlines(), 1):
         for cmd in re.findall(r'tag\("([\^~][A-Z0-9@]+)"', line):
             add("forge", cmd, "D", forge, i, crate="zpl-forge")
     go = ROOT / "_work/go-zpl/parse.go"
     source = go.read_text()
-    start = source.index("func (p *parser) parseCaretCommand")
-    end = source.index("func (p *parser) parseTildeCommand")
+    start = source.index("func (p *parser) parseCommand(")
+    end = source.index("\n}", start)
     block = source[start:end]
-    for match in re.finditer(
-        r"case ([\s\S]*?):([\s\S]*?)(?=\n\s*(?:case |default:)|\Z)", block
-    ):
-        ignored = any(
-            '"' + c + '"' in match.group(1)
-            for c in ["LR", "MN", "MF", "MC", "CV", "DN", "B3"]
-        )
+    for match in re.finditer(r'^\s*case ([^:]+):', block, re.MULTILINE):
         line = source[: start + match.start()].count("\n") + 1
         for cmd in re.findall(r'"([A-Z][A-Z0-9])"', match.group(1)):
-            add("go", "^" + cmd, "I" if ignored else "D", go, line, repo="go-zpl")
+            add("go", "^" + cmd, "D", go, line, repo="go-zpl")
+    # The parser now preserves unhandled field commands generically. The
+    # renderer documents which barcode fields fall back to plain text.
+    renderer = go.parent / "render/render.go"
+    for i, line in enumerate(renderer.read_text().splitlines(), 1):
+        if line.startswith("//   - Code 39 "):
+            for cmd in re.findall(r'\^B[A-Z0-9]', line):
+                if cmd not in evidence["go"]:
+                    add("go", cmd, "I", renderer, i, repo="go-zpl")
     evidence["ffi"] = dict(evidence["go"])
     binary = ROOT / "_work/BinaryKits.Zpl/src/BinaryKits.Zpl.Viewer/CommandAnalyzers"
     for path in sorted(binary.glob("*.cs")):

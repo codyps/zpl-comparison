@@ -1,7 +1,7 @@
 # @generated
 # Input hashes for repository rule npm_translate_lock(name = "npm_zplr", pnpm_lock = "@@//benchmarks/adapters/node:pnpm-lock.yaml").
 # This file should be checked into version control along with the pnpm-lock.yaml file.
-benchmarks/adapters/node/package-lock.json=-1860321767
-benchmarks/adapters/node/package.json=1299501263
-benchmarks/adapters/node/pnpm-lock.yaml=-1086291284
+benchmarks/adapters/node/package-lock.json=2114054363
+benchmarks/adapters/node/package.json=-1294412436
+benchmarks/adapters/node/pnpm-lock.yaml=2026605483
 benchmarks/adapters/node/pnpm-workspace.yaml=-976219052

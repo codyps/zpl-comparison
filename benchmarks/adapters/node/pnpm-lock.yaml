@@ -15,8 +15,8 @@ importers:
         specifier: 3.0.8
         version: 3.0.8
       zplr:
-        specifier: 0.3.0
-        version: 0.3.0(skia-canvas@3.0.8)
+        specifier: 0.3.1
+        version: 0.3.1(skia-canvas@3.0.8)
 
 packages:
 
@@ -185,8 +185,8 @@ packages:
     resolution: {integrity: sha512-aePbxDmcYW++PaqBsJ+HYUFwCdv4LVvdnhBy78E57PIor8/OVvhMrADFFEDh8DHDFRv/O9i3lPhsENjO7QX0+A==}
     engines: {node: '>=8'}
 
-  zplr@0.3.0:
-    resolution: {integrity: sha512-/CXrvD6dlqd9Z12qkAwMnb2T37hcX3oyG4J/eaFYg/LZ9YO1jskZEQvBClD0IqCRx9dm/P3otP77X92kPSbCfg==}
+  zplr@0.3.1:
+    resolution: {integrity: sha512-nkdzQNoCJsFTlJj7tQ4R5CNoCIVYJoL4SgxlwayClt3sRbdHxmWTZHxbtDQvQPVOFq4kR3Bi4um0aE6llJhF2Q==}
     engines: {node: '>=22'}
     peerDependencies:
       skia-canvas: ^3.0.8
@@ -343,7 +343,7 @@ snapshots:
       y18n: 4.0.3
       yargs-parser: 18.1.3
 
-  zplr@0.3.0(skia-canvas@3.0.8):
+  zplr@0.3.1(skia-canvas@3.0.8):
     dependencies:
       bwip-js: 4.11.4
       fflate: 0.8.3

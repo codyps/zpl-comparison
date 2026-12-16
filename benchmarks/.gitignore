@@ -1,5 +1,5 @@
 _work/
-adapters/node/node_modules/
+adapters/*/node_modules/
 adapters/dotnet/bin/
 adapters/dotnet/obj/
 adapters/neodynamic/bin/

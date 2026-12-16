@@ -2,6 +2,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "zpl-renderer-js": "4.0.0"
+    "zpl-renderer-js": "5.0.0"
   }
 }

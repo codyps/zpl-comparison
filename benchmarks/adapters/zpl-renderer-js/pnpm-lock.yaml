@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       zpl-renderer-js:
-        specifier: 4.0.0
-        version: 4.0.0
+        specifier: 5.0.0
+        version: 5.0.0
 
 packages:
 
-  zpl-renderer-js@4.0.0:
-    resolution: {integrity: sha512-tcpyTVldabjbPj5Nmru1mieh/Y0OEs+VsqTlzMZLgSeB+wnldxKeLha7VRJmeGZJw3rlxu+wTberFKiuwhfcOA==}
+  zpl-renderer-js@5.0.0:
+    resolution: {integrity: sha512-6Nq2vOi/BUF6nDp8Eupr1L1uc+xlyPGhkWbieIuyhpceLzcm2IINE0Z1I+pIRU9Pw2TxyM5XEL38rx7T7bZWuw==}
 
 snapshots:
 
-  zpl-renderer-js@4.0.0: {}
+  zpl-renderer-js@5.0.0: {}

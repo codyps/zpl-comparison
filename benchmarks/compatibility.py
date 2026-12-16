@@ -52,6 +52,7 @@ RENDERERS = {
     "zpl-renderer-js",
     "zebrash-ts",
     "zplkit-ts",
+    "zpl-canvas",
     "codyps-zpl-node",
     "codyps-zpl-go",
     "labelary",

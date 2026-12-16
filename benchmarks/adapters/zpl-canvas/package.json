@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "zpl-canvas": "0.1.0"
+  }
+}

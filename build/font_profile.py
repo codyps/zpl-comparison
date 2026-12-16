@@ -8,6 +8,7 @@ from pathlib import Path
 CALLBACK = {'binarykits', 'forge', 'zplr'}
 DOWNLOAD = {'zplkit-ts', 'zebrash', 'zebrash-ts', 'zpl-renderer-js'}
 FIXED = {
+    'zpl-canvas': 'Canvas uses host fonts. The adapter does not load printer fonts.',
     'neodynamic': 'Resident SDK fonts retained; this adapter does not replace them. Trial stamp and non-ASCII substitutions remain in output.',
     'labelize': 'Fixed embedded faces; Renderer exposes no font loader.',
     'go': 'Fixed internal font manager; no public replacement API.',

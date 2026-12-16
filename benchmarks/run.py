@@ -35,6 +35,7 @@ MODES = {
     "zpl-renderer-js": ["png"],
     "zebrash-ts": ["parse", "png"],
     "zplkit-ts": ["parse", "png"],
+    "zpl-canvas": ["parse", "png"],
     "builder": ["generate"],
     "python": ["generate"],
     "jszpl": ["generate"],
@@ -97,7 +98,7 @@ def node_files(name):
     if name == "codyps-zpl-node":
         package = ROOT / "adapters" / name
         return [p for p in package.rglob("*") if p.is_file()] + [ROOT / "adapters/node/renderers.mjs"]
-    extra = name in {"zpl-renderer-js", "zebrash-ts", "zplkit-ts"}
+    extra = name in {"zpl-renderer-js", "zebrash-ts", "zplkit-ts", "zpl-canvas"}
     base = ROOT / "adapters" / (name if extra else "node")
     lock = json.loads((base / "package-lock.json").read_text())["packages"]
     seen = set()
@@ -129,10 +130,14 @@ def node_files(name):
                     else ""
                 )
 
-    visit("node_modules/" + ({"zebrash-ts": "@zebrash/node", "zplkit-ts": "@zplkit/render"}.get(name, name)))
+    if extra:
+        for package in lock[""]["dependencies"]:
+            visit("node_modules/" + package)
+    else:
+        visit("node_modules/" + name)
     return [p for key in seen for p in (base / key).rglob("*") if p.is_file()] + [
         ROOT / "adapters/node" / ("renderers.mjs" if extra else "main.mjs")
-    ] + ([base / "api.mjs"] if name == "zebrash-ts" else [])
+    ] + ([base / "api.mjs"] if (base / "api.mjs").exists() else [])
 
 
 def measure(command, env, timeout=90, launcher=None):
@@ -276,6 +281,7 @@ def source_sizes(metadata):
         "zplr": [ROOT / "_work/zplr/src"],
         "zebrash": [ROOT / "_work/zebrash"],
         "zpl-renderer-js": [ROOT / "_work/zpl-renderer-js/src", ROOT / "_work/zpl-renderer-js/zebrash"],
+        "zpl-canvas": [ROOT / "_work/zpl-canvas/src"],
         "zplkit-ts": [ROOT / "_work/zplkit-ts/packages/zpl/src", ROOT / "_work/zplkit-ts/packages/render/src"],
         "zebrash-ts": [ROOT / "_work/zebrash-ts/packages/core/src", ROOT / "_work/zebrash-ts/packages/node/src"],
     }
@@ -415,7 +421,7 @@ def main():
         elif name in {"binarykits", "neodynamic"}:
             directory = "dotnet-out" if name == "binarykits" else "neodynamic-out"
             files = [p for p in (ROOT / "_work" / directory).rglob("*") if p.is_file()]
-        elif name in ["zplr", "jszpl", "zpl-renderer-js", "zebrash-ts", "zplkit-ts", "codyps-zpl-node"]:
+        elif name in ["zplr", "jszpl", "zpl-renderer-js", "zebrash-ts", "zplkit-ts", "zpl-canvas", "codyps-zpl-node"]:
             files = node_files(name)
         else:
             files = list((ROOT / "_work/python-zpl/zpl").rglob("*.py")) + [
@@ -462,7 +468,7 @@ def main():
             p.relative_to(ROOT).as_posix(): digest(p)
             for p in [
                 ROOT / "adapters/rust/Cargo.lock",
-                ROOT / "adapters/node/package-lock.json",
+                *sorted((ROOT / "adapters").glob("*/package-lock.json")),
                 ROOT / "adapters/go/go.sum",
                 ROOT / "adapters/dotnet/packages.lock.json",
                 ROOT / "adapters/neodynamic/packages.lock.json",

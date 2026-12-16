@@ -81,6 +81,7 @@ def _inputs_impl(ctx):
         "zebrash": ["benchmarks/_work/zebrash/**"],
         "zpl-renderer-js": ["benchmarks/_work/zpl-renderer-js/**"],
         "zebrash-ts": ["benchmarks/_work/zebrash-ts/**"],
+        "zpl-canvas": ["benchmarks/_work/zpl-canvas/**"],
         "zplkit-ts": ["benchmarks/_work/zplkit-ts/**"],
         "dotnet": ["benchmarks/_work/BinaryKits.Zpl/**"],
     }

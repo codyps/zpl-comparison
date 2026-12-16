@@ -1,0 +1,7 @@
+# @generated
+# Input hashes for repository rule npm_translate_lock(name = "npm_zpl_canvas", pnpm_lock = "@@//benchmarks/adapters/zpl-canvas:pnpm-lock.yaml").
+# This file should be checked into version control along with the pnpm-lock.yaml file.
+benchmarks/adapters/zpl-canvas/package-lock.json=-265173659
+benchmarks/adapters/zpl-canvas/package.json=-257841505
+benchmarks/adapters/zpl-canvas/pnpm-lock.yaml=947069592
+benchmarks/adapters/zpl-canvas/pnpm-workspace.yaml=-976219052

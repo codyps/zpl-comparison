@@ -1,4 +1,4 @@
-"""Exercise the public zplkit APIs through the deployed comparison protocol."""
+"""Exercise TypeScript parser and renderer APIs through the deployed protocol."""
 import json
 import os
 from pathlib import Path
@@ -9,9 +9,9 @@ import unittest
 from PIL import Image
 
 
-class ZplkitAdapterTest(unittest.TestCase):
+class TypeScriptAdapterChecks:
     def setUp(self):
-        deployment = Path('library_zplkit-ts').resolve()
+        deployment = Path('library_' + self.library).resolve()
         self.command = [str(deployment / arg) if (deployment / arg).exists() else arg
                         for arg in json.loads((deployment / 'command.json').read_text())]
         temporary = tempfile.TemporaryDirectory()
@@ -36,18 +36,15 @@ class ZplkitAdapterTest(unittest.TestCase):
                 self.assertEqual(image.convert('L').getpixel((10, 20)), 0)
                 self.assertEqual(image.convert('L').getpixel((15, 25)), 255)
 
-    def test_utf8_rejection_and_public_parser_warnings(self):
+    def test_utf8_rejection(self):
         for mode in ['probe-parse', 'probe-render']:
             result = self.invoke(mode, b'^XA^FD\xff^FS^XZ')
             self.assertEqual(result.stdout.strip(), 'rejected')
             self.assertFalse(self.output.exists())
-        self.invoke('parse', b'^XA^PWbogus^XZ')
-        self.assertTrue(json.loads(self.output.read_text())['diagnostics'])
-        self.assertEqual(self.invoke('probe-parse', b'^XA^PWbogus^XZ').stdout.strip(), 'accepted')
 
     def test_render_requires_one_label_and_timing_repeats_work(self):
         source = b'^XA^FO10,20^GB30,20,3^FS^XZ'
-        for data, verdict in [(b'', 'accepted-empty'), (source * 2, 'rejected')]:
+        for data, verdict in [(b'', self.empty_verdict), (source * 2, 'rejected')]:
             self.assertEqual(self.invoke('probe-render', data).stdout.strip(), verdict)
             self.assertFalse(self.output.exists())
         for mode in ['parse', 'png']:
@@ -55,6 +52,26 @@ class ZplkitAdapterTest(unittest.TestCase):
             self.assertEqual(result['iterations'], 2)
             self.assertGreater(result['ns'], 0)
             self.assertGreater(result['checksum'], 0)
+
+
+class ZplkitAdapterTest(TypeScriptAdapterChecks, unittest.TestCase):
+    library = 'zplkit-ts'
+    empty_verdict = 'accepted-empty'
+
+    def test_public_parser_warnings(self):
+        self.invoke('parse', b'^XA^PWbogus^XZ')
+        self.assertTrue(json.loads(self.output.read_text())['diagnostics'])
+        self.assertEqual(self.invoke('probe-parse', b'^XA^PWbogus^XZ').stdout.strip(), 'accepted')
+
+
+class ZplCanvasAdapterTest(TypeScriptAdapterChecks, unittest.TestCase):
+    library = 'zpl-canvas'
+    empty_verdict = 'rejected'
+
+    def test_requested_canvas_overrides_label_dimensions(self):
+        self.invoke('accuracy', b'^XA^PW160^LL80^FO10,20^GB30,20,3^FS^XZ')
+        with Image.open(self.output) as image:
+            self.assertEqual(image.size, (192, 120))
 
 
 if __name__ == '__main__':

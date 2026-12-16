@@ -69,6 +69,7 @@ filegroup(
         "//benchmarks/adapters/zpl-renderer-js:source_files",
         "//benchmarks/adapters/zebrash-ts:source_files",
         "//benchmarks/adapters/zplkit-ts:source_files",
+        "//benchmarks/adapters/zpl-canvas:source_files",
         "LICENSE",
         "PROVENANCE.md",
         "README.md",
@@ -248,14 +249,14 @@ native_library(
 
 [native_library(
     name = "library_" + lib,
-    srcs = ["//benchmarks/adapters/node:renderers.mjs", "//benchmarks/adapters/node:session.mjs"] + (["//benchmarks/adapters/zebrash-ts:api.mjs"] if lib == "zebrash-ts" else []),
+    srcs = ["//benchmarks/adapters/node:renderers.mjs", "//benchmarks/adapters/node:session.mjs"] + (["//benchmarks/adapters/" + lib + ":api.mjs"] if lib in ["zebrash-ts", "zpl-canvas"] else []),
     library = lib,
     node_runtime = "@rules_nodejs//nodejs:current_node_runtime",
     node_license = "@node_license//file",
     deps = ["@" + lib.replace("-", "_") + "_inputs//:files"],
     npm = "//benchmarks/adapters/" + lib + ":node_modules",
     package_json = "//benchmarks/adapters/" + lib + ":package.json",
-) for lib in ["zpl-renderer-js", "zebrash-ts", "zplkit-ts"]]
+) for lib in ["zpl-renderer-js", "zebrash-ts", "zplkit-ts", "zpl-canvas"]]
 
 executable_file(name = "wasm_bindgen_cli", src = "@native_tools//:wasm-bindgen/wasm-bindgen")
 rust_wasm_bindgen_toolchain(
@@ -373,6 +374,7 @@ filegroup(
         "zpl-renderer-js",
         "zebrash-ts",
         "zplkit-ts",
+        "zpl-canvas",
         "codyps-zpl-node",
         "codyps-zpl-go",
         "binarykits",
@@ -451,7 +453,7 @@ py_test(
 filegroup(
     name = "render_libraries",
     srcs = [":library_" + lib for lib in [
-        "codyps-zpl", "labelize", "forge", "go", "ffi", "binarykits", "neodynamic", "zplr", "zebrash", "zpl-renderer-js", "zebrash-ts", "zplkit-ts", "codyps-zpl-node", "codyps-zpl-go",
+        "codyps-zpl", "labelize", "forge", "go", "ffi", "binarykits", "neodynamic", "zplr", "zebrash", "zpl-renderer-js", "zebrash-ts", "zplkit-ts", "zpl-canvas", "codyps-zpl-node", "codyps-zpl-go",
     ]],
 )
 
@@ -472,6 +474,7 @@ pipeline(
         "zpl-renderer-js",
         "zebrash-ts",
         "zplkit-ts",
+        "zpl-canvas",
         "codyps-zpl-node",
         "codyps-zpl-go",
     ]],
@@ -689,6 +692,7 @@ pipeline(
         "zpl-renderer-js",
         "zebrash-ts",
         "zplkit-ts",
+        "zpl-canvas",
         "codyps-zpl-node",
         "codyps-zpl-go",
     ]],
@@ -738,7 +742,7 @@ py_test(
     timeout = "short",
     srcs = ["build/renderer_reuse_test.py", "build/renderer_session.py", "build/font_profile.py"],
     main = "build/renderer_reuse_test.py",
-    data = [":comparison_fonts"] + [":library_" + name for name in ["zplr", "zpl-renderer-js", "zebrash-ts", "zplkit-ts", "codyps-zpl-node", "binarykits"]],
+    data = [":comparison_fonts"] + [":library_" + name for name in ["zplr", "zpl-renderer-js", "zebrash-ts", "zplkit-ts", "zpl-canvas", "codyps-zpl-node", "binarykits"]],
 )
 
 py_test(
@@ -773,6 +777,6 @@ py_test(
     size = "small",
     srcs = ["build/zplkit_ts_adapter_test.py"],
     main = "build/zplkit_ts_adapter_test.py",
-    data = [":library_zplkit-ts"],
+    data = [":library_zplkit-ts", ":library_zpl-canvas"],
     deps = [requirement("pillow")],
 )

@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@zplkit/core": "2.2.0",
-    "@zplkit/render": "0.2.1"
+    "@zplkit/core": "2.3.0",
+    "@zplkit/render": "0.4.0"
   }
 }

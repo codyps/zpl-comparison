@@ -1,6 +1,7 @@
 // Shared protocol driver for the Node/Wasm renderers and TypeScript port.
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
 
 import {dispatch} from './session.mjs';
 
@@ -61,9 +62,19 @@ async function run(args) {
       if (labels.length !== 1) throw new Error(`expected one label, got ${labels.length}`);
       return Buffer.from(labels[0], 'base64');
     };
+  } else if (library === 'zpl-canvas') {
+    const api = await import('../zpl-canvas/api.mjs');
+    const options = {labelWidthMm: width / dpmm, labelHeightMm: height / dpmm, dpmm};
+    const decoder = new TextDecoder('utf-8', {fatal: true, ignoreBOM: true});
+    parse = () => api.parseZpl(decoder.decode(input), options);
+    render = async () => {
+      const result = await api.renderZplToPngBuffer(decoder.decode(input), options);
+      if (result.labelCount !== 1) throw new Error(`expected one label, got ${result.labelCount}`);
+      return result.buffer;
+    };
   } else if (library === 'zplkit-ts') {
-    const api = await import(require.resolve('@zplkit/render'));
-    const core = await import(require.resolve('@zplkit/core'));
+    const api = await import(pathToFileURL(require.resolve('@zplkit/render')));
+    const core = await import(pathToFileURL(require.resolve('@zplkit/core')));
     // The public API takes strings; retain a failed UTF-8 decode as rejection.
     let source, decodingError;
     try {
