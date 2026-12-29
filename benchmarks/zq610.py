@@ -5,6 +5,9 @@ Uses Pillow for raster inspection; the sibling zpl checkout supplies the native
 renderer and preview transport. No physical printing or object downloads.
 """
 import argparse
+from datetime import datetime, timezone
+from functools import cache
+import hashlib
 from pathlib import Path
 import importlib.util
 import io
@@ -18,10 +21,29 @@ from PIL import Image, ImageChops
 ROOT = Path(__file__).resolve().parents[1]
 ZPL = ROOT.parent / "zpl"
 TOOL_SOURCE = Path(__file__).read_bytes()
-spec = importlib.util.spec_from_file_location("capture", ZPL / "scripts/capture-printer-previews.py")
-capture = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(capture)
-sha, now, save = capture.sha, capture.now, capture.save
+
+
+@cache
+def capture_tool():
+    """Load the sibling checkout's preview transport only when capturing."""
+    spec = importlib.util.spec_from_file_location("capture", ZPL / "scripts/capture-printer-previews.py")
+    capture = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(capture)
+    return capture
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def save(path, value):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+    temporary.replace(path)
 
 
 def ink(image):
@@ -140,7 +162,7 @@ def export_tests(out, dest, extend=False):
         if row["status"].get("zq610", {}).get("status") == "captured":
             sources.append((name, out / name / "zq610.zpl", out / name / "zq610.png"))
     smoke = ROOT.parent / "zq610-captures"
-    original_manifest = capture.verify(smoke)
+    original_manifest = capture_tool().verify(smoke)
     for name, row in original_manifest["cases"].items():
         if row["status"] == "captured":
             sources.append(("smoke-" + Path(name).name, smoke / ("captures/" + name + ".submitted.zpl"), smoke / ("captures/" + name + ".png")))
@@ -245,7 +267,7 @@ def add_width_controls(out):
             continue
         directory = out / name
         directory.mkdir()
-        data = b"^XA" + capture.reset() + body.encode() + b"^XZ"
+        data = b"^XA" + capture_tool().reset() + body.encode() + b"^XZ"
         for printer in ("zq610", "zd621"):
             path = f"{name}/{printer}.zpl"
             (out / path).write_bytes(data)
@@ -262,13 +284,13 @@ def prepare(out):
     work = out / "work"
     work.mkdir()
     manifest = {"schema": 1, "created_utc": now(), "method": "HTTP Preview Label",
-                "zpl_commit": capture.git(ZPL, "rev-parse", "HEAD").decode().strip(),
-                "comparison_commit": capture.git(ROOT, "rev-parse", "HEAD").decode().strip(),
+                "zpl_commit": capture_tool().git(ZPL, "rev-parse", "HEAD").decode().strip(),
+                "comparison_commit": capture_tool().git(ROOT, "rev-parse", "HEAD").decode().strip(),
                 "files": {}, "cases": {}, "printers": {}, "sessions": []}
     def add(name, source, original=None, changes=None, original_measure=None):
         # The same content, origin, and module sizes are sent to both printers;
         # use native widths so ZD621 preview centering is not mistaken for ink drift.
-        source = b"^XA" + capture.reset() + b"^PW384^LL2030" + source + b"^XZ"
+        source = b"^XA" + capture_tool().reset() + b"^PW384^LL2030" + source + b"^XZ"
         directory = out / name
         directory.mkdir()
         row = {"changes": changes or [], "status": {}, "source": name + "/zq610.zpl"}
@@ -323,11 +345,11 @@ def run_capture(out, args):
     for label, host in (("zq610", args.zq610), ("zd621", args.zd621)):
         if args.printer != "both" and label != args.printer:
             continue
-        printer = capture.Printer(host)
+        printer = capture_tool().Printer(host)
         home = printer.fetch("/")
         config = printer.fetch("config.html") if label == "zd621" else home
         if label == "zq610":
-            identity = capture.identity(home)
+            identity = capture_tool().identity(home)
         else:
             identity = {"model": re.search(rb"ZTC [^<\r\n]+", home)[0].decode(),
                         "serial": re.search(rb"<H2>([^<]+)</H2>", home)[1].decode(),
@@ -396,7 +418,7 @@ def restart(out, host):
     import urllib.parse
     manifest = json.loads((out / "manifest.json").read_text())
     verify(out, manifest)
-    capture.Printer(host)  # Validate the origin before opening its raw port.
+    capture_tool().Printer(host)  # Validate the origin before opening its raw port.
     hostname = urllib.parse.urlsplit(host).hostname
     with socket.create_connection((hostname, 9100), timeout=5) as connection:
         connection.settimeout(5)

@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from PIL import Image
 
@@ -10,6 +11,19 @@ spec.loader.exec_module(module)
 
 
 class Zq610Tests(unittest.TestCase):
+    def test_offline_import_without_sibling_checkout(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "comparison/benchmarks/zq610.py"
+            path.parent.mkdir(parents=True)
+            path.write_bytes(Path(module.__file__).read_bytes())
+            spec = importlib.util.spec_from_file_location("offline_zq610", path)
+            offline = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(offline)
+            self.assertEqual(offline.sha(b"label"), module.sha(b"label"))
+            for _ in range(2):
+                with self.assertRaises(FileNotFoundError):
+                    offline.capture_tool()
+
     def test_every_native_case_has_a_verified_labelary_observation(self):
         root = module.ROOT
         manifest = json.loads((root / "references/zq610-candidates/manifest.json").read_text())
