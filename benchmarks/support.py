@@ -142,7 +142,7 @@ def collect(vendor=None):
             add("labelize", cmd, "D", label, i, crate="labelize")
     forge = packages["zpl-forge"] / "src/ast/parser/standard.rs"
     for i, line in enumerate(forge.read_text().splitlines(), 1):
-        for cmd in re.findall(r'tag\("([\^~][A-Z0-9@]+)"', line):
+        for cmd in re.findall(r'cmd_prefix\("([\^~][A-Z0-9@]+)"\)', line):
             add("forge", cmd, "D", forge, i, crate="zpl-forge")
     go = ROOT / "_work/go-zpl/parse.go"
     source = go.read_text()

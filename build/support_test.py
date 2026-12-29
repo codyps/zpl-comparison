@@ -12,6 +12,8 @@ class SupportTest(unittest.TestCase):
         commands = data["commands"]
         for cmd in ("^XA", "^XZ", "^SN", "^SF"):
             self.assertEqual(commands["labelize"][cmd]["status"], "D")
+        for cmd in ("^XA", "^A@", "^BC", "~DG", "^DG", "^B0", "^BO"):
+            self.assertEqual(commands["forge"][cmd]["status"], "D")
         self.assertEqual(commands["go"]["^XZ"]["status"], "D")
         self.assertEqual(commands["go"]["^BC"]["status"], "D")
         self.assertEqual(commands["go"]["^B3"]["status"], "I")
