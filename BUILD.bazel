@@ -127,7 +127,7 @@ rust_library(
 ) for lib, dep in [
     ("codyps-zpl", ":zpl"),
     ("labelize", "@rust_crates//:labelize"),
-    ("forge", "@rust_crates//:zpl-forge"),
+    ("forge", "@forge_crates//:forge"),
 ]]
 [native_library(
     name = "library_" + lib,
@@ -617,7 +617,10 @@ py_test(
     size = "small",
     srcs = ["build/native_adapter_test.py"],
     main = "build/native_adapter_test.py",
-    data = [":library_" + lib for lib in ["codyps-zpl", "labelize", "forge", "go", "ffi", "zebrash"]],
+    data = [":library_" + lib for lib in ["codyps-zpl", "labelize", "forge", "go", "ffi", "zebrash"]] + [
+        "benchmarks/accuracy/reference/graphic-Z64.zpl",
+        "references/barcodes-zd621-v1/code49.zpl",
+    ],
     deps = [requirement("pillow")],
 )
 

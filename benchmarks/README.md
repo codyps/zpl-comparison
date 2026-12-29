@@ -232,6 +232,7 @@ port create fresh parser/drawer state per operation.
 
 - [`sources.lock.json`](sources.lock.json): immutable source commits for the Go engine, Python package and source-size survey. Git checkouts must be clean when changing revisions.
 - [`adapters/rust/Cargo.lock`](adapters/rust/Cargo.lock): exact Rust dependency graph. Each binary is built separately with one feature; `--all-features` is **not** a supported build. codyps/zpl and its raster dependency are path dependencies.
+- [`adapters/forge/Cargo.lock`](adapters/forge/Cargo.lock) isolates Forge's extended barcode dependency from Labelize's incompatible pin. Both Cargo and Bazel use this workspace for Forge. Its PDF feature enables Z64 decompression for PNG rendering.
 - [`adapters/node/package-lock.json`](adapters/node/package-lock.json): exact Node package graph and integrity hashes; `npm ci`. The pinned `skia-canvas` installer supplies its native component.
 - [`adapters/go/go.mod`](adapters/go/go.mod) / [`go.sum`](adapters/go/go.sum): direct Go adapter; engine source also pins its own module graph. `-mod=readonly` is used for builds. The standalone Cargo build uses `LIBZPL_PATH`; Bazel declares the Go shared library as a linker dependency.
 - [`adapters/dotnet/packages.lock.json`](adapters/dotnet/packages.lock.json): exact NuGet graph and content hashes; locked restore. .NET is framework-dependent.
@@ -291,7 +292,8 @@ problem, not a BinaryKits package or font error.
 The native `codyps-zpl`, `labelize`, and `forge` adapters use `rules_rust`
 `rust_binary` targets. The Node adapter uses the same ZPL library under the WASM
 platform transition. `crate_universe` resolves registry crates from
-`build/rust/Cargo.toml` and `build/rust/Cargo.lock`; the initial migration retained
+`build/rust/Cargo.toml` and `build/rust/Cargo.lock`, with a separate graph for Forge
+in `benchmarks/adapters/forge/`. The initial migration retained
 all existing registry package versions. `MODULE.bazel` selects the Rust and Go compiler versions. Release optimization
 and stripping are configured on the Rust toolchain, including transitive crates. Bazel caches
 individual crate compilation instead of invoking a fresh Cargo build for every
@@ -467,6 +469,11 @@ not the durable copy. The build job retains read-only repository permissions; on
 the main-only publication job can create releases. Each release uses a unique run
 and attempt tag and contains the archive plus its hash/identity manifest. Do not
 remove releases still used by replay locks.
+
+Download `performance.json` from a new observation release to compare timings,
+memory samples, fixture hashes and host metadata. The same file and sample outputs
+are covered by the archive manifest under `observations/reports/docs/benchmarks/`
+as `results.json` and `samples/`. Older releases may omit performance data.
 
 To select a current bundle locally, with the GitHub CLI configured:
 

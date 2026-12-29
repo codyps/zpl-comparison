@@ -66,7 +66,7 @@ fn render_codyps(
 }
 
 // Reusable public font setup, separate from ZplEngine::new's per-input parsing.
-// https://docs.rs/zpl-forge/0.3.2/zpl_forge/struct.ZplEngine.html#method.set_fonts
+// https://docs.rs/zpl-forge/0.4.0/zpl_forge/struct.ZplEngine.html#method.set_fonts
 #[cfg(feature = "forge")]
 fn forge_fonts() -> std::sync::Arc<forge::FontManager> {
     static FONTS: std::sync::OnceLock<std::sync::Arc<forge::FontManager>> =

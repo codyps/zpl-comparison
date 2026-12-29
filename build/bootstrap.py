@@ -44,6 +44,7 @@ if kind == "rust":
     import tarfile
     source("zpl", root / "benchmarks/_work/zpl")
     packages = tomllib.loads(files["benchmarks/adapters/rust/Cargo.lock"].read_text())["package"]
+    packages.extend(tomllib.loads(files["benchmarks/adapters/forge/Cargo.lock"].read_text())["package"])
     groups = {"codyps-zpl": ["benchmarks/_work/zpl/**"]}
     for adapter, name in [("labelize", "labelize"), ("forge", "zpl-forge"), ("ffi", "zpl-rs"), ("builder", "zpl-builder")]:
         package = next(p for p in packages if p["name"] == name)

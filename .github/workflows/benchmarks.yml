@@ -105,6 +105,7 @@ jobs:
           path: |
             benchmarks/sources.lock.json
             benchmarks/adapters/rust/Cargo.lock
+            benchmarks/adapters/forge/Cargo.lock
             build/rust/Cargo.lock
       - name: Test publication and report runner
         run: |
@@ -237,6 +238,7 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           mkdir "$RUNNER_TEMP/observation-bundle"
+          cp "$RUNNER_TEMP/measured-reports/docs/benchmarks/results.json" "$RUNNER_TEMP/observation-bundle/performance.json"
           python3 build/baseline.py --source "$RUNNER_TEMP/measured-reports" --export \
             --output "$RUNNER_TEMP/observation-bundle/observations.tar.gz" --revision "$GITHUB_SHA"
       - name: Transfer observations to publication job

@@ -15,6 +15,7 @@ REPO = ROOT.parent
 
 def package_versions():
     rust = tomllib.loads((ROOT / "adapters/rust/Cargo.lock").read_text())["package"]
+    rust.extend(tomllib.loads((ROOT / "adapters/forge/Cargo.lock").read_text())["package"])
     selected = {"zpl_toolchain_core", "labelize", "zpl-forge", "zpl-rs", "zpl-builder"}
     versions = {p["name"]: p["version"] for p in rust if p["name"] in selected}
     node = json.loads((ROOT / "adapters/node/package-lock.json").read_text())[

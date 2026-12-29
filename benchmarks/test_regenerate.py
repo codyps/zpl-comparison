@@ -77,6 +77,7 @@ class RegenerateTests(unittest.TestCase):
             root = Path(tmp)
             for name in [
                 "adapters/rust/Cargo.lock",
+                "adapters/forge/Cargo.lock",
                 "adapters/node/package-lock.json",
                 "adapters/zpl-renderer-js/package-lock.json",
                 "adapters/zebrash-ts/package-lock.json",

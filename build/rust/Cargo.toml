@@ -7,7 +7,6 @@ edition = "2021"
 path = "empty.rs"
 [dependencies]
 labelize = "=1.16.3"
-zpl-forge = { version = "=0.4.0", default-features = false, features = ["png"] }
 zpl-rs = "=0.2.1"
 encoding_rs = "=0.8.44"
 unicode-normalization = "=0.1.26"

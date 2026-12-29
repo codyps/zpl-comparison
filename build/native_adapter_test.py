@@ -11,6 +11,19 @@ from PIL import Image
 
 
 class NativeAdapterTest(unittest.TestCase):
+    def test_forge_extended_barcodes_and_z64(self):
+        deployment = Path("library_forge").resolve()
+        command = [str(deployment / item) for item in json.loads((deployment / "command.json").read_text())]
+        for fixture, height in [("references/barcodes-zd621-v1/code49.zpl", 1218),
+                                ("benchmarks/accuracy/reference/graphic-Z64.zpl", 300)]:
+            with self.subTest(fixture=fixture), tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "image.png"
+                subprocess.run(command + ["accuracy", str(Path(fixture).resolve()), "1", str(output), "832", str(height)],
+                               cwd=tmp, check=True, timeout=30)
+                with Image.open(output) as image:
+                    self.assertEqual(image.size, (832, height))
+                    self.assertLess(image.convert("L").getextrema()[0], 128)
+
     def test_forge_initialization_and_reused_fonts(self):
         deployment = Path("library_forge").resolve()
         command = [str(deployment / item) for item in json.loads((deployment / "command.json").read_text())]

@@ -320,6 +320,7 @@ def main():
     paths = [
         Path(__file__),
         ROOT / "adapters/rust/Cargo.lock",
+        ROOT / "adapters/forge/Cargo.lock",
         ROOT / "adapters/dotnet/packages.lock.json",
         ROOT / "adapters/neodynamic/packages.lock.json",
         ROOT / "adapters/node/package-lock.json",

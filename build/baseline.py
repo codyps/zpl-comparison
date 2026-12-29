@@ -132,7 +132,8 @@ def normalize(source, output, revision):
     write(output / "adapters.json", accuracy.get("adapters", {}))
     shutil.copyfile(source / "benchmarks/sources.lock.json", output / "sources.lock.json")
     # Other report families retain complete, explicitly dated provenance.
-    for relative in ["docs/benchmarks/command-support.json", "docs/benchmarks/invalid/results.json",
+    for relative in ["docs/benchmarks/results.json", "docs/benchmarks/samples",
+                     "docs/benchmarks/command-support.json", "docs/benchmarks/invalid/results.json",
                      "docs/public-examples", "references/zq610-plus-v1/analysis.json",
                      "benchmarks/popularity.json"]:
         path = source / relative

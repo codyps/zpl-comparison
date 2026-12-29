@@ -127,7 +127,7 @@ def main():
             "--release",
             "--locked",
             "--manifest-path",
-            ROOT / "adapters/rust/Cargo.toml",
+            ROOT / "adapters" / ("forge" if name == "forge" else "rust") / "Cargo.toml",
             "--features",
             name,
             "--bin",
@@ -198,20 +198,16 @@ def main():
         {"DYLD_LIBRARY_PATH": release, "LD_LIBRARY_PATH": release}
     )
     (WORK / "config.json").write_text(json.dumps(config, indent=2) + "\n")
-    run(
-        [
-            cargo,
-            "metadata",
-            "--locked",
-            "--format-version",
-            "1",
-            "--manifest-path",
-            ROOT / "adapters/rust/Cargo.toml",
-            "--all-features",
-        ],
-        env=env,
-        stdout=(WORK / "cargo-metadata.json").open("w"),
-    )
+    # Source reporting consumes package locations from both workspaces.
+    packages = []
+    for workspace in ("rust", "forge"):
+        manifest = ROOT / "adapters" / workspace / "Cargo.toml"
+        metadata = subprocess.check_output(
+            [cargo, "metadata", "--locked", "--format-version", "1",
+             "--manifest-path", manifest, "--all-features"], env=env
+        )
+        packages.extend(json.loads(metadata)["packages"])
+    (WORK / "cargo-metadata.json").write_text(json.dumps({"packages": packages}))
 
 
 if __name__ == "__main__":

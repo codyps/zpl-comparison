@@ -2299,19 +2299,8 @@ dependencies = [
  "num",
  "once_cell",
  "regex",
- "rxing-one-d-proc-derive",
  "thiserror",
  "unicode-segmentation",
-]
-
-[[package]]
-name = "rxing-one-d-proc-derive"
-version = "0.9.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c9c3cce3bde2b9ee418c970a453b0cb6d939e97c99268b1254a3627cdbf596b"
-dependencies = [
- "quote",
- "syn 3.0.12",
 ]
 
 [[package]]
@@ -3454,24 +3443,8 @@ dependencies = [
  "labelize",
  "zpl",
  "zpl-builder",
- "zpl-forge",
  "zpl-rs",
  "zpl_toolchain_core",
-]
-
-[[package]]
-name = "zpl-forge"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c75af269db8b26d4d0414d89d36b5a8ea03d4f7b62443c8d9df4412ed997c4a"
-dependencies = [
- "ab_glyph",
- "base64 0.23.1",
- "image",
- "imageproc",
- "nom",
- "rxing",
- "thiserror",
 ]
 
 [[package]]

@@ -468,6 +468,7 @@ def main():
             p.relative_to(ROOT).as_posix(): digest(p)
             for p in [
                 ROOT / "adapters/rust/Cargo.lock",
+                ROOT / "adapters/forge/Cargo.lock",
                 *sorted((ROOT / "adapters").glob("*/package-lock.json")),
                 ROOT / "adapters/go/go.sum",
                 ROOT / "adapters/dotnet/packages.lock.json",

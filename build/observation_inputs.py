@@ -21,7 +21,9 @@ def identities(files, probe=False, python_version=""):
             prefixes = ["benchmarks/adapters/" + library + "/"]
             if library not in {"zebrash", "codyps-zpl-go", "neodynamic"}:
                 prefixes.extend(["benchmarks/adapters/node/renderers.mjs", "benchmarks/adapters/node/session.mjs"])
-        if library in {"codyps-zpl", "labelize", "forge", "ffi", "codyps-zpl-node"}:
+        if library == "forge":
+            prefixes = ["benchmarks/adapters/rust/src/", "benchmarks/adapters/forge/"]
+        if library in {"codyps-zpl", "labelize", "ffi", "codyps-zpl-node"}:
             prefixes.append("build/rust/")
         if library in {"go", "zebrash", "ffi", "codyps-zpl-go"}:
             prefixes.append("build/go")

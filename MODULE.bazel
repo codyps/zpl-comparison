@@ -35,6 +35,13 @@ crate.from_cargo(
     manifests = ["//:build/rust/Cargo.toml"],
     supported_platform_triples = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "x86_64-apple-darwin", "aarch64-apple-darwin", "wasm32-unknown-unknown"],
 )
+crate.from_cargo(
+    name = "forge_crates",
+    host_tools = "@comparison_rust_host//:BUILD.bazel",
+    cargo_lockfile = "//:benchmarks/adapters/forge/Cargo.lock",
+    manifests = ["//:benchmarks/adapters/forge/Cargo.toml"],
+    supported_platform_triples = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "x86_64-apple-darwin", "aarch64-apple-darwin"],
+)
 crate.annotation(crate = "zpl-rs", gen_build_script = "off")
 # rav1e's built crate records rustdoc metadata even for non-documentation
 # builds. Bazel does not supply RUSTDOC, so skip the host tool probe.
@@ -42,7 +49,7 @@ crate.annotation(
     crate = "rav1e",
     build_script_env = {"BUILT_OVERRIDE_rav1e_RUSTDOC": ""},
 )
-use_repo(crate, "rust_crates")
+use_repo(crate, "rust_crates", "forge_crates")
 bazel_dep(name = "rules_dotnet", version = "0.23.0")
 single_version_override(
     module_name = "rules_dotnet",
@@ -100,6 +107,7 @@ native_inputs(
         "//:benchmarks/sources.lock.json",
         "//:benchmarks/adapters/rust/Cargo.toml",
         "//:benchmarks/adapters/rust/Cargo.lock",
+        "//:benchmarks/adapters/forge/Cargo.lock",
     ],
 )
 
@@ -232,6 +240,8 @@ catalog(
         "//:benchmarks/adapters/python.py",
         "//:benchmarks/adapters/rust/Cargo.lock",
         "//:benchmarks/adapters/rust/Cargo.toml",
+        "//:benchmarks/adapters/forge/Cargo.lock",
+        "//:benchmarks/adapters/forge/Cargo.toml",
         "//:benchmarks/adapters/rust/src/main.rs",
         "//:benchmarks/adapters/rust/src/probe.rs",
     ],

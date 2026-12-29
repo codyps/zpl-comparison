@@ -165,6 +165,7 @@ def library_versions(support):
     rust = tomllib.loads((REPO / "benchmarks/adapters/rust/Cargo.toml").read_text())[
         "dependencies"
     ]
+    rust.update(tomllib.loads((REPO / "benchmarks/adapters/forge/Cargo.toml").read_text())["dependencies"])
     node = load(REPO / "benchmarks/adapters/node/package.json")["dependencies"]
     versions = {
         key: rust[key]["version"].lstrip("=")
@@ -751,6 +752,7 @@ def artifacts(dest=DEST):
         NOTES,
         REPO / "docs/zpl-command-index.tsv",
         REPO / "benchmarks/adapters/rust/Cargo.toml",
+        REPO / "benchmarks/adapters/forge/Cargo.toml",
         REPO / "benchmarks/adapters/node/package.json",
         REPO / "benchmarks/adapters/dotnet/Comparison.csproj",
         REPO / "benchmarks/sources.lock.json",

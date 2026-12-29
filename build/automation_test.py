@@ -2,11 +2,12 @@
 
 import json
 from pathlib import Path
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from build.baseline import campaign, export, normalize, sha
+from build.baseline import SUITES, campaign, export, normalize, sha, write
 from build.probe import probe
 from build.observation_inputs import identities, SOURCE
 
@@ -41,6 +42,8 @@ class AutomationTest(unittest.TestCase):
         for index, (name, content) in enumerate({
             "benchmarks/sources.lock.json": json.dumps({source: dict(rev="selected") for source in SOURCE.values()}),
             "benchmarks/adapters/go/main.go": "adapter",
+            "benchmarks/adapters/forge/Cargo.lock": "forge-lock",
+            "benchmarks/adapters/rust/src/main.rs": "shared-rust-adapter",
             "benchmarks/adapters/codyps-zpl-go/main.go": "wasm2go-adapter",
             "benchmarks/adapters/zebrash/main.go": "native-zebrash",
             "benchmarks/adapters/neodynamic/Program.cs": "commercial-adapter",
@@ -70,6 +73,8 @@ class AutomationTest(unittest.TestCase):
         original_probe = identities(files, probe=True, python_version="3.13")
         for name, changed in [
             ("benchmarks/adapters/go/main.go", {"go", "ffi"}),
+            ("benchmarks/adapters/forge/Cargo.lock", {"forge"}),
+            ("benchmarks/adapters/rust/src/main.rs", {"codyps-zpl", "ffi", "labelize", "forge"}),
             ("benchmarks/adapters/codyps-zpl-go/main.go", {"codyps-zpl-go"}),
             ("benchmarks/adapters/zebrash/main.go", {"zebrash"}),
             ("benchmarks/adapters/neodynamic/Program.cs", {"neodynamic"}),
@@ -101,6 +106,31 @@ class AutomationTest(unittest.TestCase):
                 self.assertNotEqual(identities(files, probe=True, python_version="3.13"), original_probe)
             path.write_text(content)
         self.assertNotEqual(identities(files, python_version="3.14"), original)
+
+    def test_performance_and_samples_survive_verified_replay(self):
+        root = self.root
+        source = root / "source"
+        for directory in SUITES.values():
+            write(source / directory / "results.json", dict(cases=[], results=[]))
+        write(source / "docs/benchmarks/invalid/results.json", dict(results=[]))
+        write(source / "docs/public-examples/results.json", dict(results=[]))
+        write(source / "docs/benchmarks/zq610-plus/results.json", dict(schema=2, results=[]))
+        write(source / "benchmarks/sources.lock.json", {})
+        results = Path("docs/benchmarks/results.json")
+        sample = Path("docs/benchmarks/samples/forge-png-text.png")
+        write(source / results, dict(results=[dict(median_ns=123, peak_rss_bytes=456)]))
+        (source / sample).parent.mkdir()
+        (source / sample).write_bytes(b"sample")
+        archive = root / "observations.tar.gz"
+        export(source, archive, "revision")
+        with tarfile.open(archive) as bundle:
+            bundle.extractall(root, filter="data")
+        normalize(root / "observations", root / "replay", "revision")
+        for path in (results, sample):
+            self.assertEqual((root / "replay/reports" / path).read_bytes(), (source / path).read_bytes())
+        (root / "observations/reports" / results).write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Bundle hash mismatch"):
+            normalize(root / "observations", root / "tampered", "revision")
 
     def test_bundle_hashes_and_path_boundaries(self):
         source = self.root / "source"

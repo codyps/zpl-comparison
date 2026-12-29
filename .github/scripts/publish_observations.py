@@ -30,11 +30,11 @@ def publish(repository, revision, run_id, attempt, server_url):
     tag = f"ci-observations-{run_id}-{attempt}"
     result = subprocess.run([
         "gh", "release", "create", tag,
-        "bundle/observations.tar.gz", "bundle/observations.tar.gz.json",
+        "bundle/observations.tar.gz", "bundle/observations.tar.gz.json", "bundle/performance.json",
         "--repo", repository, "--target", revision,
         "--title", f"CI observations {revision}",
         "--notes", f"Hash-verified renderer observations from {server_url}/{repository}/actions/runs/{run_id}. "
-        "Retained for fork and offline replay.",
+        "The archive includes renderer performance and sample outputs. Download performance.json for timings and memory measurements alone.",
         "--prerelease", "--latest=false",
     ], text=True, capture_output=True)
     # main can advance between the check and tag creation. GITHUB_TOKEN cannot

@@ -31,7 +31,7 @@ class ObservationReleaseTests(unittest.TestCase):
         self.assertTrue(self.publish())
         command = run.call_args.args[0]
         self.assertEqual(command[:4], ["gh", "release", "create", "ci-observations-123-2"])
-        self.assertEqual(command[4:6], ["bundle/observations.tar.gz", "bundle/observations.tar.gz.json"])
+        self.assertEqual(command[4:7], ["bundle/observations.tar.gz", "bundle/observations.tar.gz.json", "bundle/performance.json"])
         self.assertEqual(command[command.index("--target") + 1], "source-sha")
 
     def test_release_failure_is_skipped_only_for_superseded_permission_race(self):
