@@ -1,4 +1,4 @@
-load("@rules_dotnet//dotnet:toolchain.bzl", "dotnet_toolchain")
+load("@rules_dotnet//dotnet/toolchain:toolchain.bzl", "dotnet_toolchain")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -22,6 +22,7 @@ filegroup(
 
 dotnet_toolchain(
     name = "dotnet_toolchain",
+    os = "{os}",
     runtime = ":dotnet_muxer",
     csharp_compiler = ":csc",
     fsharp_compiler = ":fsc",
@@ -35,7 +36,7 @@ dotnet_toolchain(
 toolchain(
     name = "dotnet_registered",
     toolchain = ":dotnet_toolchain",
-    toolchain_type = "@rules_dotnet//dotnet:toolchain_type",
+    toolchain_type = "@rules_dotnet//dotnet/toolchain:toolchain_type",
     exec_compatible_with = ["@platforms//os:{os}", "@platforms//cpu:{cpu}"],
     target_compatible_with = ["@platforms//os:{os}", "@platforms//cpu:{cpu}"],
 )

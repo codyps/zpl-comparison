@@ -97,8 +97,8 @@ packages:
     resolution: {integrity: sha512-pPzaIJ0R00DW4l9qmOYSwaAGFVDrqMktAAEFDYxmY9Lwg6kHQYtRfvUDIy9tuv3H/1PQvJUXNSvWqnPT5m3gTw==}
     engines: {node: '>=24'}
 
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+  fflate@0.8.4:
+    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
 snapshots:
 
@@ -151,12 +151,12 @@ snapshots:
 
   '@zebrash/core@1.0.4':
     dependencies:
-      fflate: 0.8.3
+      fflate: 0.8.4
 
   '@zebrash/node@1.0.4':
     dependencies:
       '@napi-rs/canvas': 1.0.6
       '@zebrash/core': 1.0.4
-      fflate: 0.8.3
+      fflate: 0.8.4
 
-  fflate@0.8.3: {}
+  fflate@0.8.4: {}

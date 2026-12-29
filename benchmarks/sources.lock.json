@@ -1,7 +1,7 @@
 {
   "go-zpl": {
     "url": "https://github.com/StirlingMarketingGroup/go-zpl",
-    "rev": "9f6d44df67aac8bd060a52e77af0b60438e3c4f1"
+    "rev": "f132babe82e171834d5965f365dbfb536ef55c9c"
   },
   "BinaryKits.Zpl": {
     "url": "https://github.com/BinaryKits/BinaryKits.Zpl",
@@ -13,7 +13,7 @@
   },
   "zplr": {
     "url": "https://github.com/le2ni/zplr",
-    "rev": "8b8aaca1371e63bd14f1ea4ee08157a8351e6f8b"
+    "rev": "49fe4430f3957adba665920f7522a42c16665e8f"
   },
   "jszpl": {
     "url": "https://github.com/DanieLeeuwner/JSZPL",
@@ -25,11 +25,11 @@
   },
   "labelize": {
     "url": "https://github.com/GOODBOY008/labelize",
-    "rev": "829f49c51840e20ed84577ba6020cf8ab49ec388"
+    "rev": "837f2f832441724a9581f123dad072c1b6dad20a"
   },
   "zpl-forge": {
     "url": "https://github.com/rafael-arreola/zpl-forge",
-    "rev": "20b5507ab2791043ce4d243454fa393c1612fa9d"
+    "rev": "d11cf7dfa7226971d2144dc70d989f5e9c247a2b"
   },
   "zpl": {
     "url": "https://github.com/codyps/zpl",

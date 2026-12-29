@@ -6,11 +6,11 @@ edition = "2021"
 [lib]
 path = "empty.rs"
 [dependencies]
-labelize = "=1.14.0"
-zpl-forge = { version = "=0.3.2", default-features = false, features = ["png"] }
-zpl-rs = "=0.2.0"
-encoding_rs = "=0.8.42"
-unicode-normalization = "=0.1.25"
+labelize = "=1.16.3"
+zpl-forge = { version = "=0.4.0", default-features = false, features = ["png"] }
+zpl-rs = "=0.2.1"
+encoding_rs = "=0.8.44"
+unicode-normalization = "=0.1.26"
 unicode-bidi = "=0.3.18"
-wasm-bindgen = "=0.2.129"
-js-sys = "=0.3.106"
+wasm-bindgen = "=0.2.131"
+js-sys = "=0.3.108"

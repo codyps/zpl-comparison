@@ -109,11 +109,11 @@ applies its recorded inline state reset, and sends only HTTP Preview Label.
 The last capture repeats the first label. All 23 returned images were nonblank;
 the first and last pixels matched. Source, submission and PNG hashes are retained.
 
-Optional independent barcode investigation uses temporary development tools
-`zxing-cpp==3.1.1` and `Pillow==12.3.0`:
+To verify a generated barcode audit, run the following from the repository root
+with the report images and results in place.
 
 ```sh
-python benchmarks/audit_public_barcodes.py --check
+uv run --with-requirements build/requirements.lock.txt python benchmarks/audit_public_barcodes.py --check
 ```
 
 It verifies the saved [decoded payload observations](../../docs/public-examples/barcodes.json).

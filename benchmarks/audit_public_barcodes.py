@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Optional independent decoder audit; not a runtime renderer dependency.
 
-Reproduce with zxing-cpp==3.1.1 and Pillow==12.3.0. A successful decode
+Reproduce with the packages in build/requirements.lock.txt. A successful decode
 establishes payload evidence only, not printer pixel parity. An empty decoder
 result is not proof that no valid barcode exists.
 """
@@ -27,8 +27,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    if version("zxing-cpp") != "3.1.1":
-        raise ValueError("Use the recorded zxing-cpp 3.1.1 decoder")
+    decoder = version("zxing-cpp")
+    if decoder != "3.2.3":
+        raise ValueError("Use the pinned zxing-cpp 3.2.3 decoder")
     rows = []
     campaign = json.loads((ROOT / "docs/public-examples/results.json").read_text())
     if campaign.get("schema") == 2:
@@ -54,7 +55,7 @@ def main():
                        for s in zxingcpp.read_barcodes(image)]
         rows.append(dict(case=name, kind=kind, file=path.relative_to(ROOT).as_posix(),
                          png_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), symbols=symbols))
-    data = dict(decoder="zxing-cpp 3.1.1", pillow=version("pillow"), results=rows)
+    data = dict(decoder=f"zxing-cpp {decoder}", pillow=version("pillow"), results=rows)
     path = ROOT / "docs/public-examples/barcodes.json"
     if args.check:
         if json.loads(path.read_text()) != data:

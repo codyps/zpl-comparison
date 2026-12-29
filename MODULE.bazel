@@ -1,30 +1,30 @@
 module(name = "zpl_comparison")
 
-bazel_dep(name = "rules_python", version = "2.4.2")
-bazel_dep(name = "rules_cc", version = "0.2.26")
-bazel_dep(name = "aspect_rules_js", version = "3.5.1")
-bazel_dep(name = "rules_nodejs", version = "6.7.6")
+bazel_dep(name = "rules_python", version = "2.5.2")
+bazel_dep(name = "rules_cc", version = "0.2.31")
+bazel_dep(name = "aspect_rules_js", version = "3.6.1")
+bazel_dep(name = "rules_nodejs", version = "6.7.7")
 node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node")
-node.toolchain(node_version = "26.11.1")
+node.toolchain(node_version = "26.15.1")
 use_repo(node, "nodejs_toolchains")
 register_toolchains("@nodejs_toolchains//:all")
 npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
-bazel_dep(name = "rules_go", version = "0.64.2", repo_name = "io_bazel_rules_go")
-bazel_dep(name = "gazelle", version = "0.54.0")
+bazel_dep(name = "rules_go", version = "0.66.0", repo_name = "io_bazel_rules_go")
+bazel_dep(name = "gazelle", version = "0.55.0")
 bazel_dep(name = "rules_license", version = "1.0.0")
-bazel_dep(name = "package_metadata", version = "0.0.13")
+bazel_dep(name = "package_metadata", version = "0.0.16")
 go_sdk = use_extension("@io_bazel_rules_go//go:extensions.bzl", "go_sdk")
-go_sdk.download(version = "1.27.2")
+go_sdk.download(version = "1.27.5")
 go_deps = use_extension("//:build/go_deps.bzl", "go_deps")
 use_repo(go_deps, "go_github_com_stirlingmarketinggroup_go_zpl", "gonative_github_com_stirlingmarketinggroup_go_zpl", "zebrash_github_com_ingridhq_zebrash")
-bazel_dep(name = "rules_rust", version = "0.74.0")
-bazel_dep(name = "rules_rust_wasm_bindgen", version = "0.74.0")
+bazel_dep(name = "rules_rust", version = "0.76.2")
+bazel_dep(name = "rules_rust_wasm_bindgen", version = "0.76.2")
 register_toolchains("//:wasm_bindgen_toolchain")
 rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
-rust.toolchain(edition = "2021", versions = ["1.99.0"], extra_target_triples = ["wasm32-unknown-unknown"], opt_level = {"fastbuild": "3", "opt": "3", "dbg": "0"}, strip_level = {"fastbuild": "symbols", "opt": "symbols", "dbg": "none"})
+rust.toolchain(edition = "2021", versions = ["1.101.0"], extra_target_triples = ["wasm32-unknown-unknown"], opt_level = {"fastbuild": "3", "opt": "3", "dbg": "0"}, strip_level = {"fastbuild": "symbols", "opt": "symbols", "dbg": "none"})
 use_repo(rust, "rust_toolchains")
 rust_host = use_extension("@rules_rust//rust:extensions.bzl", "rust_host_tools")
-rust_host.host_tools(name = "comparison_rust_host", version = "1.99.0")
+rust_host.host_tools(name = "comparison_rust_host", version = "1.101.0")
 use_repo(rust_host, "comparison_rust_host")
 register_toolchains("@rust_toolchains//:all")
 crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
@@ -37,10 +37,10 @@ crate.from_cargo(
 )
 crate.annotation(crate = "zpl-rs", gen_build_script = "off")
 use_repo(crate, "rust_crates")
-bazel_dep(name = "rules_dotnet", version = "0.22.2")
+bazel_dep(name = "rules_dotnet", version = "0.23.0")
 single_version_override(
     module_name = "rules_dotnet",
-    version = "0.22.2",
+    version = "0.23.0",
     patches = ["//:build/patches/rules_dotnet-hermetic-publish.patch"],
     patch_strip = 1,
 )
@@ -55,16 +55,16 @@ rules_python_config = use_extension("@rules_python//python/extensions:config.bzl
 rules_python_config.explicit_init_py(default = True)
 
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
-PYTHON_VERSION = "3.14.8"
+PYTHON_VERSION = "3.14.11"
 # This patch release is newer than rules_python's bundled runtime manifest.
 python.single_version_override(
     python_version = PYTHON_VERSION,
-    urls = ["https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-{python_version}%2B20261009-{platform}-install_only_stripped.tar.gz"],
+    urls = ["https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-{python_version}%2B20261215-{platform}-install_only_stripped.tar.gz"],
     sha256 = {
-        "aarch64-apple-darwin": "936217c0e6893f51af939474bee18ecf5e6fe47b986d2c163f19b57c682e4a83",
-        "aarch64-unknown-linux-gnu": "54f9cd13b97add6bbd077175b6d89f974cc582ece1c40ace1893067582edaf0e",
-        "x86_64-apple-darwin": "0fe0c68a7f90458abd13b50a3d8f5f0cb5b2f0a1f33b6ef1445751cf2dc8b36e",
-        "x86_64-unknown-linux-gnu": "ddc902fd26460f728758c67d80417c1031edf97589f1f162c4ba3aa158a35998",
+        "aarch64-apple-darwin": "31560ea435133f1f81691492e56a84471e618ce242a835eb87e24c79c57c993c",
+        "aarch64-unknown-linux-gnu": "0d5e1d3b73331d78d11d2d8653f20fb6efb1ac2fac62845cd7fdd87dc2da2758",
+        "x86_64-apple-darwin": "9e108fdb39f20ebcd1e618c3ece8d34e9b98731429e5f81729c867e94604b191",
+        "x86_64-unknown-linux-gnu": "af8720bd1e0d71d84f3da6cbf0d8ac93fc1bc381e868f173c880a3f134bd0b19",
     },
 )
 python.toolchain(python_version = PYTHON_VERSION)
@@ -314,4 +314,4 @@ http_file(name = "skia_linux_arm64", url = "https://github.com/samizdatco/skia-c
 http_file(name = "skia_darwin_amd64", url = "https://github.com/samizdatco/skia-canvas/releases/download/v3.0.8/darwin-x64.gz", sha256 = "3301d9241b661f30dcaf73c413b91549d020d7c2faff4b13905007b93ff66736", downloaded_file_path = "skia.node.gz")
 http_file(name = "skia_darwin_arm64", url = "https://github.com/samizdatco/skia-canvas/releases/download/v3.0.8/darwin-arm64.gz", sha256 = "df5f6aec9b92a83861473dff8cf1ed3aea16b89af6f66a9cfbc25ff7fc7460a9", downloaded_file_path = "skia.node.gz")
 
-http_file(name = "node_license", url = "https://raw.githubusercontent.com/nodejs/node/v26.11.1/LICENSE", sha256 = "6b85ee1983d01fa2cdcdd5d1a3053c6221fae41d6a54e43b416bf35969fc4128", downloaded_file_path = "LICENSE")
+http_file(name = "node_license", url = "https://raw.githubusercontent.com/nodejs/node/v26.15.1/LICENSE", sha256 = "1566d3e45ef9276ddbf693d9eb7e4fa60d25261c13f9feebb800158294d88cc8", downloaded_file_path = "LICENSE")

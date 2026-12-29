@@ -7,7 +7,7 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Neodynamic.SDK.ZPLPrinter" Version="[8.0.26.909]" />
+    <PackageReference Include="Neodynamic.SDK.ZPLPrinter" Version="[8.0.26.1225]" />
     <PackageReference Include="SkiaSharp" Version="[2.88.9]" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="[2.88.9]" />
   </ItemGroup>

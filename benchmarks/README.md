@@ -51,7 +51,7 @@ Rendering requires exactly one label. The backend uses host fonts.
 
 ## Neodynamic C# / .NET
 
-`neodynamic` uses [Neodynamic.SDK.ZPLPrinter 8.0.26.909](https://www.nuget.org/packages/Neodynamic.SDK.ZPLPrinter/8.0.26.909)
+`neodynamic` uses [Neodynamic.SDK.ZPLPrinter 8.0.26.1225](https://www.nuget.org/packages/Neodynamic.SDK.ZPLPrinter/8.0.26.1225)
 with an independent NuGet lock and deployment in `adapters/neodynamic`.
 Build with `bazel build //:library_neodynamic`, or select
 `prepare.py --only neodynamic` with .NET SDK 10 (`BENCH_DOTNET` is supported).
@@ -96,7 +96,7 @@ Publication CI advances both to `main`; local builds use the recorded revision.
 No npm release is substituted for Git source.
 `bazel build //:library_codyps-zpl-node` compiles Wasm with `rules_rust`, generates
 bindings with `rules_rust_wasm_bindgen`, and deploys the Node package with its runtime.
-The Rust Wasm target and wasm-bindgen 0.2.129 are pinned in the toolchain lock.
+The Rust Wasm target and wasm-bindgen 0.2.131 are pinned in the toolchain lock.
 For `prepare.py --only codyps-zpl-node`, install that target and CLI locally first.
 The adapter participates in rendering, invalid-render input, accuracy and performance
 comparisons. The adapter measures rendering only. Font-controlled comparisons use the public
@@ -249,7 +249,7 @@ All renderer inputs are the same checked-in, single-label, ASCII ZPL bytes, nomi
 | `png` | New document/parser state, render, PNG encode to in-memory bytes, release output | No input-file read or output-file write inside timing; native encoding, font and antialiasing defaults differ. |
 | `generate` | New builder, format and add 1 or 48 `Item NN` text fields, serialize ZPL | No parsing/rendering/network; equivalent text-count and coordinate workload, not identical ZPL or font layout. |
 
-Source API references: [codyps/zpl](https://github.com/codyps/zpl/blob/65ba626db180bfb5b9002275718c681a0278d55b/zpl/src/lib.rs), [toolchain](https://docs.rs/zpl_toolchain_core/0.4.1/zpl_toolchain_core/), [labelize](https://docs.rs/labelize/1.14.0/labelize/), [forge](https://docs.rs/zpl-forge/0.3.2/zpl_forge/), [builder](https://docs.rs/zpl-builder/0.1.0/zpl_builder/), [Rust FFI](https://docs.rs/crate/zpl-rs/0.2.0), [Go](https://github.com/StirlingMarketingGroup/go-zpl), [BinaryKits](https://github.com/BinaryKits/BinaryKits.Zpl), [Python](https://github.com/cod3monk/zpl), [JSZPL](https://github.com/DanieLeeuwner/JSZPL), [ZPLr](https://github.com/le2ni/zplr). Versioned source commits are in the source lock; external library implementation is not copied into this project.
+Source API references: [codyps/zpl](https://github.com/codyps/zpl/blob/65ba626db180bfb5b9002275718c681a0278d55b/zpl/src/lib.rs), [toolchain](https://docs.rs/zpl_toolchain_core/0.4.1/zpl_toolchain_core/), [labelize](https://docs.rs/labelize/1.16.3/labelize/), [forge](https://docs.rs/zpl-forge/0.4.0/zpl_forge/), [builder](https://docs.rs/zpl-builder/0.1.0/zpl_builder/), [Rust FFI](https://docs.rs/crate/zpl-rs/0.2.1), [Go](https://github.com/StirlingMarketingGroup/go-zpl), [BinaryKits](https://github.com/BinaryKits/BinaryKits.Zpl), [Python](https://github.com/cod3monk/zpl), [JSZPL](https://github.com/DanieLeeuwner/JSZPL), [ZPLr](https://github.com/le2ni/zplr). Versioned source commits are in the source lock; external library implementation is not copied into this project.
 
 ## Timing and memory
 
@@ -311,7 +311,7 @@ declared inputs, and uses Bazel's output filesystem for temporary staging.
 `LD_LIBRARY_PATH`, `DYLD_*`, or `LIBZPL_*` overrides.
 
 Node deployments use `rules_js` to translate the existing npm lockfiles and
-extract packages, and `rules_nodejs` to select the pinned Node 26.11.1 runtime.
+extract packages, and `rules_nodejs` to select the pinned Node 26.15.1 runtime.
 The generated `pnpm-lock.yaml` files and `.aspect/rules/external_repository_action_cache`
 files are checked in alongside the original npm locks. Normal builds verify the
 translation inputs; changes to npm locks regenerate the pnpm locks and require
@@ -338,7 +338,7 @@ This keeps compilation and publishing usable on NixOS without a host PATH overri
 ImageSharp remains at BinaryKits' transitive version 3.1.12: releases 3.2 and 4.x
 require a license key for Release builds. NuGet reports security advisories for
 3.1.12; upgrading it requires configuring an appropriate license. Python uses
-3.14.8 through checksum-pinned Python Build Standalone archives for Linux and
+3.14.11 through checksum-pinned Python Build Standalone archives for Linux and
 macOS on x86-64 and ARM64, overriding the older `rules_python` runtime manifest.
 
 The Linux .NET toolchain includes checksum-pinned ICU 72.1.0.3 binaries for
@@ -514,7 +514,7 @@ revision. The pre-migration archive preserves the removed historical snapshots.
 The Bazel and Python versions are pinned. Update Python dependencies with:
 
 ```sh
-uv pip compile benchmarks/requirements.txt --python-version 3.13 --generate-hashes -o build/requirements.lock.txt
+uv pip compile benchmarks/requirements.txt --python-version 3.14 --generate-hashes -o build/requirements.lock.txt
 ```
 
 Keep `MODULE.bazel.lock` checked in. To inspect cache behavior, use
